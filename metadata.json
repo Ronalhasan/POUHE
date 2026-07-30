@@ -1,0 +1,6 @@
+{
+  "name": "POUHE (Platform Optimalisasi Uji Hasil Evaluasi)",
+  "description": "Platform Optimalisasi Uji Hasil Evaluasi - Aplikasi manajemen sekolah modern untuk Guru guna mengelola siswa, nilai, absensi, dan jurnal mengajar.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

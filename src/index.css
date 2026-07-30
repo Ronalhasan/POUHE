@@ -1,0 +1,216 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600;700&display=swap');
+@import "tailwindcss";
+
+@theme {
+  --font-sans: "Inter", ui-sans-serif, system-ui, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
+}
+
+/* Ensure high contrast for all light-theme text globally */
+html:not(.dark) {
+  color: #111111 !important;
+}
+
+html:not(.dark) .text-gray-400 {
+  color: #4a5568 !important; /* Deep contrast slate/gray */
+}
+
+html:not(.dark) .text-gray-500 {
+  color: #2d3748 !important; /* Very dark charcoal */
+}
+
+html:not(.dark) .text-gray-600 {
+  color: #1a202c !important; /* Almost black */
+}
+
+html:not(.dark) .text-gray-300 {
+  color: #4a5568 !important;
+}
+
+html:not(.dark) .text-gray-200 {
+  color: #5a6578 !important;
+}
+
+html:not(.dark) .text-slate-400 {
+  color: #334155 !important;
+}
+
+html:not(.dark) .text-slate-500 {
+  color: #1e293b !important;
+}
+
+html:not(.dark) .text-slate-300 {
+  color: #475569 !important;
+}
+
+html:not(.dark) .text-zinc-400,
+html:not(.dark) .text-neutral-400,
+html:not(.dark) .text-zinc-500,
+html:not(.dark) .text-neutral-500 {
+  color: #3f3f46 !important;
+}
+
+html:not(.dark) input::placeholder,
+html:not(.dark) textarea::placeholder {
+  color: #4a5568 !important; /* Ensure readable placeholders */
+}
+
+/* Global Form Input Contrast Overrides */
+input, select, textarea {
+  font-weight: 500 !important;
+}
+
+html:not(.dark) input,
+html:not(.dark) select,
+html:not(.dark) textarea {
+  color: #0f172a !important; /* Solid Slate 900 text */
+  background-color: #ffffff !important;
+  border-color: #94a3b8 !important; /* High contrast gray-400 border */
+}
+
+html:not(.dark) input:focus,
+html:not(.dark) select:focus,
+html:not(.dark) textarea:focus {
+  color: #0f172a !important;
+  background-color: #ffffff !important;
+  border-color: #696cff !important;
+  box-shadow: 0 0 0 2px rgba(105, 108, 255, 0.25) !important;
+}
+
+html:not(.dark) select option {
+  color: #0f172a !important;
+  background-color: #ffffff !important;
+}
+
+html.dark input,
+html.dark select,
+html.dark textarea {
+  color: #ffffff !important; /* Pure white text */
+  background-color: #151521 !important;
+  border-color: #4b5563 !important; /* gray-600 border for high contrast */
+}
+
+html.dark input:focus,
+html.dark select:focus,
+html.dark textarea:focus {
+  color: #ffffff !important;
+  background-color: #151521 !important;
+  border-color: #ffab00 !important;
+  box-shadow: 0 0 0 2px rgba(255, 171, 0, 0.25) !important;
+}
+
+html.dark select option {
+  color: #ffffff !important;
+  background-color: #1e1e2d !important;
+}
+
+/* Custom Webkit scrollbar for premium desktop styling */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+  background: rgba(105, 108, 255, 0.2);
+  border-radius: 99px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(105, 108, 255, 0.4);
+}
+
+/* Print Stylesheet for PDF rendering optimization & F4 Paper Format */
+@media print {
+  @page {
+    size: 215mm 330mm portrait; /* F4 / Folio Paper Format (215mm x 330mm) */
+    margin: 10mm 12mm 10mm 12mm;
+  }
+
+  html, body {
+    background-color: white !important;
+    background: white !important;
+    color: black !important;
+    height: auto !important;
+    overflow: visible !important;
+    margin: 0 !important;
+    padding: 0 !important;
+  }
+  
+  /* Expand all scrolling and clipping containers to show all contents in print */
+  .overflow-y-auto, .overflow-x-auto, .overflow-hidden, .max-h-\[calc\(100vh-80px\)\], .max-h-\[500px\] {
+    overflow: visible !important;
+    height: auto !important;
+    max-height: none !important;
+  }
+
+  main {
+    padding: 0 !important;
+    margin: 0 !important;
+    overflow: visible !important;
+    display: block !important;
+  }
+
+  /* Force light-mode styles on printing, regardless of current theme */
+  .dark {
+    background-color: white !important;
+    background: white !important;
+    color: black !important;
+  }
+
+  /* Force white background for cards and tables */
+  .bg-white, .dark\:bg-\[\#1e1e2d\], .dark\:bg-\[\#151521\], .bg-gray-50, .dark\:bg-\[\#151521\]\/60, .bg-\[\#f5f5f9\] {
+    background-color: white !important;
+    background: white !important;
+  }
+
+  .text-gray-800, .dark\:text-gray-100, .text-gray-700, .dark\:text-gray-200, .text-gray-500, .dark\:text-gray-400 {
+    color: #111111 !important;
+  }
+
+  /* Keep borders and divider lines clearly visible in print */
+  table, th, td, border, .border-b, .border-t, .border-r, .border-l {
+    border-color: #dddddd !important;
+  }
+
+  /* Make table rows/cells transparent in print so background watermark shows cleanly */
+  table, tr, td, th {
+    background-color: transparent !important;
+  }
+
+  /* Hide watermark and logo images on print and PDF documents */
+  img[alt*="Watermark"],
+  img[alt*="watermark"],
+  img[alt*="Logo"],
+  img[alt*="logo"],
+  .watermark-overlay,
+  [class*="watermark"],
+  [class*="Watermark"] {
+    display: none !important;
+    opacity: 0 !important;
+    visibility: hidden !important;
+  }
+
+  /* Ensure text colors of badges are legible and contrasty */
+  .text-green-600, .text-green-700, .dark\:text-green-400, .text-emerald-600 {
+    color: #15803d !important;
+  }
+  .text-red-500, .text-red-600, .dark\:text-red-400 {
+    color: #b91c1c !important;
+  }
+  .text-amber-500, .text-amber-600, .dark\:text-amber-400, .text-[#ffab00] {
+    color: #b45309 !important;
+  }
+  .text-blue-500, .text-blue-600, .dark\:text-blue-400 {
+    color: #1d4ed8 !important;
+  }
+
+  /* Keep color backgrounds of badges, tags, and progress bars visible */
+  * {
+    -webkit-print-color-adjust: exact !important;
+    print-color-adjust: exact !important;
+  }
+}
